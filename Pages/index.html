@@ -3,14 +3,18 @@
     <head>
         <meta charset="UTF-8">
         <title>Home</title>
-        <link rel="stylesheet" href="/style.css">
+        <link rel="stylesheet" href="/static/style.css">
     </head>
     <body>
         <header>
             <h1><a href="/">Game Blog</a></h1>
             <div class="nav">
                 {% if session.username %}
-                    <a href="/posts/create">Create Blog</a>
+                    <a href="/blogs/create">Create Blog</a>
+                    {% if session.get('is_admin') %}
+                      <a href="/admin/logs">Admin Logs</a>
+                    {% endif %}
+                    <a href="#" onclick="deleteAccount(event)">Delete Account</a>
                     <a href="/logout">Logout</a>
                 {% else %}
                     <a href="/login">Login</a>
@@ -23,8 +27,21 @@
         
         <ul class="blogs">
         {% for blog in blogs %}
-        <li><a href="/posts/{{ blog['id'] }}">{{ blog['title'] }}</a> - by {{ blog['display_name'] }}</li>
+        <li><a href="/blogs/{{ blog['id'] }}">{{ blog['title']|escape }}</a> - by {{ blog['display_name']|escape }}</li>
         {% endfor %}
         </ul>
+
+        <form id="deleteForm" action="/delete-account" method="post" style="display: none;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        </form>
+
+        <script>
+            function deleteAccount(event) {
+                event.preventDefault();
+                if (confirm('Delete your account? This cannot be undone.')) {
+                    document.getElementById('deleteForm').submit();
+                }
+            }
+        </script>
     </body>
 </html>

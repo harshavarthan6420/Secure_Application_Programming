@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <title>Blog</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <header>
         <h1><a href="/">Game Blog</a></h1>
         <div class="nav">
           {% if session.username %}
-            <a href="/posts/create">Create Blog</a>
+            <a href="/blogs/create">Create Blog</a>
+            {% if session.get('is_admin') %}
+              <a href="/admin/logs">Admin Logs</a>
+            {% endif %}
             <a href="/logout">Logout</a>
           {% else %}
             <a href="/login">Login</a>
@@ -20,15 +23,16 @@
     </header>
     <div class="blog">
       <div class="blog-header">
-        <span class="blog-title">{{ blog['title'] | safe }}</span>
-        <div class="blog-meta">by <strong>{{ blog['display_name'] }}</strong></div>
+        <span class="blog-title">{{ blog['title']|escape }}</span>
+        <div class="blog-meta">by <strong>{{ blog['display_name']|escape }}</strong></div>
       </div>
       <div class="blog-body">
-        {{ blog['content'] | safe }}
+        {{ blog['content']|escape }}
       </div>
-      {% if session.username == blog['username'] %}
+      {% if session.username == blog['username'] or session.get('is_admin') %}
       <div class="blog-actions">
-        <form action="/posts/{{ blog['id'] }}/delete" method="post" style="display:inline;">
+        <form action="/blogs/{{ blog['id'] }}/delete" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <button type="submit" onclick="return confirm('Delete this blog?');">Delete</button>
         </form>
       </div>

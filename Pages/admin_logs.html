@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Activity Logs</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="/">Game Blog</a></h1>
+    <div class="nav">
+      <a href="/">Home</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </header>
+
+  <section class="section-box">
+    <h2>Activity Logs (Admin Only)</h2>
+    
+    {% if not is_admin %}
+      <p class="error">Unauthorized access. Only admins can view logs.</p>
+    {% else %}
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Username</th>
+            <th>Action</th>
+            <th>Details</th>
+            <th>Status</th>
+            <th>IP Address</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in logs %}
+          <tr>
+            <td>{{ log['timestamp'] }}</td>
+            <td>{{ log['username'] | escape }}</td>
+            <td>{{ log['action'] | escape }}</td>
+            <td>{{ log['details'] | escape }}</td>
+            <td class="{{ log['status'] }}">{{ log['status'] }}</td>
+            <td>{{ log['ip_address'] | escape }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </section>
+</body>
+</html>

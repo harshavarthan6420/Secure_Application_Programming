@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Register</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header>
@@ -15,17 +15,22 @@
 
   <section class="section-box">
     <h2>Register</h2>
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
     <form action="/register" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
       <label for="username">Username</label>
-      <input id="username" name="username" type="text" required>
+      <input id="username" name="username" type="text" required data-testid="register-username">
 
       <label for="display_name">Display Name</label>
-      <input id="display_name" name="display_name" type="text" required>
+      <input id="display_name" name="display_name" type="text" required data-testid="register-displayname">
 
       <label for="password">Password</label>
-      <input id="password" name="password" type="password" required>
+      <input id="password" name="password" type="password" required data-testid="register-password">
 
-      <button type="submit">Create Account</button>
+      <button type="submit" data-testid="register-submit">Create Account</button>
     </form>
   </section>
 </body>

@@ -92,3 +92,57 @@ button:hover {
 .blog-actions form {
   display: inline;
 }
+
+/* Error message styling */
+.error {
+  color: red;
+  background-color: #ffcccc;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  border: 1px solid #ff9999;
+}
+
+/* Admin logs table styling */
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.log-table th,
+.log-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.log-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+.log-table tr:hover {
+  background-color: #f5f5f5;
+}
+
+.SUCCESS {
+  color: green;
+}
+
+.FAILED {
+  color: red;
+}
+
+.section-box {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.nav {
+  display: flex;
+  gap: 15px;
+}

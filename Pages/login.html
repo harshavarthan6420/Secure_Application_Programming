@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Login</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header>
@@ -16,13 +16,15 @@
   <section class="section-box">
     <h2>Login</h2>
     <form action="/login" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
       <label for="username">Username</label>
-      <input id="username" name="username" type="text" required>
+      <input id="username" name="username" type="text" required data-testid="login-username">
 
       <label for="password">Password</label>
-      <input id="password" name="password" type="password" required>
+      <input id="password" name="password" type="password" required data-testid="login-password">
 
-      <button type="submit">Log In</button>
+      <button type="submit" data-testid="login-submit">Log In</button>
     </form>
   </section>
 </body>

@@ -1,0 +1,24 @@
+{
+  "name": "blog",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "cypress run",
+    "test:open": "cypress open"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harshavarthan6420/Final_CA.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/harshavarthan6420/Final_CA/issues"
+  },
+  "homepage": "https://github.com/harshavarthan6420/Final_CA#readme",
+  "devDependencies": {
+    "cypress": "^15.7.1"
+  }
+}

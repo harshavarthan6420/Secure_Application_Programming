@@ -3,27 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <title>Create Post</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header>
     <h1><a href="/">Game Blog</a></h1>
     <div class="nav">
-      <a href="/posts/create">Create Blog</a>
+      <a href="/blogs/create">Create Blog</a>
       <a href="/logout">Logout</a>
     </div>
   </header>
 
   <section class="section-box">
     <h2>Create a new Blog</h2>
-    <form action="/posts/create" method="post">
+    <form action="/blogs/create" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      
       <label for="title">Title</label>
-      <input id="title" name="title" type="text" required>
+      <input id="title" name="title" type="text" required data-testid="blog-title">
 
       <label for="content">Content</label>
-      <textarea id="content" name="content" rows="4" required></textarea>
+      <textarea id="content" name="content" rows="4" required data-testid="blog-content"></textarea>
 
-      <button type="submit">Publish</button>
+      <button type="submit" data-testid="blog-submit">Publish</button>
     </form>
   </section>
 </body>
