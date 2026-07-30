@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="/">Game Blog</a></h1>
+    <div class="nav">
+      <a href="/login">Login</a>
+    </div>
+  </header>
+
+  <section class="section-box">
+    <h2>Register</h2>
+    <form action="/register" method="post">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required>
+
+      <label for="display_name">Display Name</label>
+      <input id="display_name" name="display_name" type="text" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required>
+
+      <button type="submit">Create Account</button>
+    </form>
+  </section>
+</body>
+</html>

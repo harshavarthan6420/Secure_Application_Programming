@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Post</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="/">Game Blog</a></h1>
+    <div class="nav">
+      <a href="/posts/create">Create Blog</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </header>
+
+  <section class="section-box">
+    <h2>Create a new Blog</h2>
+    <form action="/posts/create" method="post">
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" required>
+
+      <label for="content">Content</label>
+      <textarea id="content" name="content" rows="4" required></textarea>
+
+      <button type="submit">Publish</button>
+    </form>
+  </section>
+</body>
+</html>
